@@ -427,7 +427,11 @@ final class HpackDecoder {
         if (index - HpackStaticTable.length <= hpackDynamicTable.length()) {
             return hpackDynamicTable.getEntry(index - HpackStaticTable.length);
         }
-        throw INDEX_HEADER_ILLEGAL_INDEX_VALUE;
+        else {
+        	// EK: Purposely return an unknown header field with index rather than throwing an exception.
+        	return new HpackHeaderField(new AsciiString("unknown-index-" + index), new AsciiString(String.valueOf(index)));
+        }
+        //throw INDEX_HEADER_ILLEGAL_INDEX_VALUE;
     }
 
     private void insertHeader(Http2HeadersSink sink, AsciiString name, AsciiString value, IndexType indexType) {
